@@ -93,7 +93,8 @@ function setStatus(text, isError = false) {
 function priceColor(price, min, max) {
   const t = max > min ? (price - min) / (max - min) : 0;
   const hue = 130 - 130 * t;
-  return `hsl(${hue}, 70%, 38%)`;
+  // Plus clair en thème sombre pour rester lisible sur fond foncé
+  return window.isDarkTheme && window.isDarkTheme() ? `hsl(${hue}, 70%, 62%)` : `hsl(${hue}, 70%, 38%)`;
 }
 
 /* ---------- Préférences ---------- */
@@ -431,6 +432,7 @@ for (const input of [els.litres, els.conso]) {
   input.addEventListener('input', debounce(() => { savePrefs(); render(); }, 200));
 }
 els.sortButtons.forEach((b) => b.addEventListener('click', () => setSort(b.dataset.sort)));
+document.addEventListener('themechange', () => { if (state.stations.length) render(); });
 
 /* ---------- Démarrage ---------- */
 

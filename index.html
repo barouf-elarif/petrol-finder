@@ -5,19 +5,43 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Petrol Finder — le carburant le moins cher près de chez vous</title>
   <meta name="description" content="Trouvez la station essence la moins chère et la plus proche en France, avec les prix officiels en temps réel.">
+  <meta name="theme-color" content="#12263f">
+  <!-- Applique le thème avant l'affichage pour éviter un flash clair en mode sombre -->
+  <script>try { var m = location.search.match(/[?&]theme=(light|dark|auto)/); if (m) localStorage.setItem('petrol-finder:theme', m[1]); var t = localStorage.getItem('petrol-finder:theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topbar">
-    <h1>⛽ Petrol Finder</h1>
-    <form id="search-form" class="controls" autocomplete="off">
-      <div class="search">
-        <input id="address" type="search" placeholder="Adresse, ville ou code postal" aria-label="Adresse">
-        <ul id="suggestions" class="suggestions" hidden></ul>
-      </div>
-      <button type="button" id="locate" title="Utiliser ma position">📍 Ma position</button>
+
+  <header class="hero">
+    <div class="container topline">
+      <details class="theme-menu">
+        <summary><span aria-hidden="true">🎨</span>Thème</summary>
+        <div class="theme-list">
+          <button type="button" data-theme-choice="auto">💻 Automatique</button>
+          <button type="button" data-theme-choice="light">☀️ Clair</button>
+          <button type="button" data-theme-choice="dark">🌙 Sombre</button>
+        </div>
+      </details>
+    </div>
+    <div class="container">
+      <p class="tag">⛽ Prix officiels · mis à jour en continu</p>
+      <h1>Petrol Finder</h1>
+      <p class="subtitle">Le carburant le moins cher près de chez vous</p>
+      <form id="search-form" class="search-row" autocomplete="off">
+        <div class="search">
+          <input id="address" type="search" placeholder="Adresse, ville ou code postal" aria-label="Adresse">
+          <ul id="suggestions" class="suggestions" hidden></ul>
+        </div>
+        <button type="submit" class="btn">Rechercher</button>
+        <button type="button" id="locate" class="btn btn-ghost" title="Utiliser ma position">📍 Ma position</button>
+      </form>
+    </div>
+  </header>
+
+  <nav class="nav filters" aria-label="Filtres">
+    <div class="container">
       <label>Carburant
         <select id="fuel">
           <option value="gazole">Gazole</option>
@@ -40,33 +64,38 @@
         <input id="litres" type="number" min="5" max="150" step="5" value="40"> L
       </label>
       <label>Conso.
-        <input id="conso" type="number" min="2" max="30" step="0.5" value="6.5"> L/100
+        <input id="conso" type="number" min="2" max="30" step="0.5" value="6.5"> L/100 km
       </label>
-    </form>
-  </header>
+    </div>
+  </nav>
 
-  <main class="layout">
-    <div id="map" class="map" aria-label="Carte des stations"></div>
-    <section class="panel">
-      <div class="panel-head">
-        <div id="status" class="status">Indiquez une adresse ou utilisez votre position.</div>
-        <div class="sort" role="radiogroup" aria-label="Trier par">
-          <button type="button" data-sort="cost" class="active" title="Prix du plein + carburant consommé pour l'aller-retour">Meilleur plan</button>
-          <button type="button" data-sort="price">Prix</button>
-          <button type="button" data-sort="distance">Distance</button>
-        </div>
+  <main class="container app">
+    <section class="card map-card">
+      <h2>Carte</h2>
+      <div id="map" class="map" aria-label="Carte des stations"></div>
+    </section>
+
+    <section class="card results-card">
+      <h2>Stations</h2>
+      <div id="status" class="status">Indiquez une adresse ou utilisez votre position.</div>
+      <div class="sort" role="radiogroup" aria-label="Trier par">
+        <button type="button" data-sort="cost" class="active" title="Prix du plein + carburant consommé pour l'aller-retour">Meilleur plan</button>
+        <button type="button" data-sort="price">Prix</button>
+        <button type="button" data-sort="distance">Distance</button>
       </div>
       <ol id="results" class="results"></ol>
-      <footer class="credits">
-        Prix : <a href="https://data.economie.gouv.fr/explore/dataset/prix-des-carburants-en-france-flux-instantane-v2/" target="_blank" rel="noopener">data.economie.gouv.fr</a>
-        · Adresses : <a href="https://geoservices.ign.fr/" target="_blank" rel="noopener">IGN Géoplateforme</a>
-        · Distances à vol d'oiseau.
-      </footer>
     </section>
   </main>
 
+  <footer class="container credits">
+    Prix : <a href="https://data.economie.gouv.fr/explore/dataset/prix-des-carburants-en-france-flux-instantane-v2/" target="_blank" rel="noopener">data.economie.gouv.fr</a>
+    · Adresses et carte : <a href="https://geoservices.ign.fr/" target="_blank" rel="noopener">IGN Géoplateforme</a>
+    · Distances à vol d'oiseau.
+  </footer>
+
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="theme.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
