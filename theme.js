@@ -15,7 +15,7 @@
     else delete root.dataset.theme;
     buttons.forEach((b) => b.classList.toggle('active', b.dataset.themeChoice === choice));
     const dark = window.isDarkTheme();
-    document.querySelector('meta[name="theme-color"]').content = dark ? '#0a1220' : '#12263f';
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#1a090b' : '#3b0d12';
     document.dispatchEvent(new CustomEvent('themechange', { detail: { dark } }));
   }
 

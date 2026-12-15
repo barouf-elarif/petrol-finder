@@ -18,7 +18,7 @@ Application web pour trouver la station essence **la moins chère et la plus pro
 - Préférences (carburant, rayon, plein, conso, dernière position) mémorisées dans le navigateur
 - Lien partageable : `?q=Lyon&carburant=e10&rayon=20`
 - **Thème clair et sombre** (menu « Thème » : Automatique, Clair, Sombre), carte assombrie en mode sombre ; aussi via `?theme=dark`
-- Interface adaptée au mobile, dans le style de mon site de stage (en bleu)
+- Interface adaptée au mobile, dans le style de mon site de stage (en rouge)
 
 ## Lancer en local
 

@@ -282,7 +282,7 @@ async function search() {
     radius: 8, color: '#fff', weight: 3, fillColor: '#1a73e8', fillOpacity: 1,
   }).addTo(map).bindTooltip('Vous êtes ici');
   if (radiusCircle) radiusCircle.setLatLng(ll).setRadius(radius * 1000);
-  else radiusCircle = L.circle(ll, { radius: radius * 1000, color: '#1a73e8', weight: 1, fillOpacity: 0.04, interactive: false }).addTo(map);
+  else radiusCircle = L.circle(ll, { radius: radius * 1000, color: '#c62828', weight: 1, fillOpacity: 0.04, interactive: false }).addTo(map);
   map.fitBounds(radiusCircle.getBounds(), { padding: [10, 10] });
 
   setStatus(`Recherche des stations ${FUEL_LABELS[fuel]} dans un rayon de ${radius} km…`);
