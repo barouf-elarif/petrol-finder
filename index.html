@@ -37,12 +37,13 @@
         <button type="submit" class="btn">Rechercher</button>
         <button type="button" id="locate" class="btn btn-ghost" title="Utiliser ma position">📍 Ma position</button>
       </form>
+      <div id="overseas-links" class="overseas-links" aria-label="Outre-mer"><span>Outre-mer :</span></div>
     </div>
   </header>
 
   <nav class="nav filters" aria-label="Filtres">
     <div class="container">
-      <label>Carburant
+      <label class="metro-only">Carburant
         <select id="fuel">
           <option value="gazole">Gazole</option>
           <option value="e10">SP95-E10</option>
@@ -60,10 +61,10 @@
           <option value="30">30 km</option>
         </select>
       </label>
-      <label>Plein
+      <label class="metro-only">Plein
         <input id="litres" type="number" min="5" max="150" step="5" value="40"> L
       </label>
-      <label>Conso.
+      <label class="metro-only">Conso.
         <input id="conso" type="number" min="2" max="30" step="0.5" value="6.5"> L/100 km
       </label>
     </div>
@@ -77,8 +78,9 @@
 
     <section class="card results-card">
       <h2>Stations</h2>
+      <div id="overseas-notice" class="notice" hidden></div>
       <div id="status" class="status">Indiquez une adresse ou utilisez votre position.</div>
-      <div class="sort" role="radiogroup" aria-label="Trier par">
+      <div class="sort metro-only" role="radiogroup" aria-label="Trier par">
         <button type="button" data-sort="cost" class="active" title="Prix du plein + carburant consommé pour l'aller-retour">Meilleur plan</button>
         <button type="button" data-sort="price">Prix</button>
         <button type="button" data-sort="distance">Distance</button>
@@ -95,6 +97,7 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="data/stations-outre-mer.js"></script>
   <script src="theme.js"></script>
   <script src="app.js"></script>
 </body>

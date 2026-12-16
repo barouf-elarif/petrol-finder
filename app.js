@@ -12,17 +12,36 @@ const ROAD_FACTOR = 1.3;    // vol d'oiseau → distance routière approximative
 
 const FUEL_LABELS = { gazole: 'Gazole', e10: 'SP95-E10', sp95: 'SP95', sp98: 'SP98', e85: 'E85', gplc: 'GPLc' };
 
+// Outre-mer : absent du flux officiel des prix. Les stations viennent d'OpenStreetMap.
+// bbox = [sud, ouest, nord, est] ; regulated = prix plafonnés chaque mois par arrêté préfectoral.
+const TERRITORIES = [
+  { code: '971', name: 'Guadeloupe', bbox: [15.8, -61.9, 16.55, -60.95], center: [16.2411, -61.5331], label: 'Pointe-à-Pitre', regulated: true, prefecture: 'https://www.guadeloupe.gouv.fr' },
+  { code: '972', name: 'Martinique', bbox: [14.38, -61.25, 14.9, -60.8], center: [14.6037, -61.0731], label: 'Fort-de-France', regulated: true, prefecture: 'https://www.martinique.gouv.fr' },
+  { code: '973', name: 'Guyane', bbox: [2.1, -54.6, 5.8, -51.6], center: [4.9372, -52.326], label: 'Cayenne', regulated: true, prefecture: 'https://www.guyane.gouv.fr' },
+  { code: '974', name: 'La Réunion', bbox: [-21.4, 55.2, -20.85, 55.85], center: [-20.8823, 55.4504], label: 'Saint-Denis', regulated: true, prefecture: 'https://www.reunion.gouv.fr' },
+  { code: '976', name: 'Mayotte', bbox: [-13.05, 44.95, -12.6, 45.35], center: [-12.7806, 45.2279], label: 'Mamoudzou', regulated: true, prefecture: 'https://www.mayotte.gouv.fr' },
+  { code: '975', name: 'Saint-Pierre-et-Miquelon', bbox: [46.7, -56.45, 47.15, -56.1], center: [46.7811, -56.1764], label: 'Saint-Pierre', regulated: true, prefecture: 'https://www.saint-pierre-et-miquelon.gouv.fr' },
+  { code: '977', name: 'Saint-Barthélemy', bbox: [17.86, -62.96, 17.97, -62.78], center: [17.8968, -62.8498], label: 'Gustavia', regulated: false },
+  { code: '978', name: 'Saint-Martin', bbox: [18.04, -63.16, 18.13, -62.96], center: [18.0679, -63.0825], label: 'Marigot', regulated: false },
+];
+
+function territoryAt(pos) {
+  return TERRITORIES.find(({ bbox: [s, w, n, e] }) => pos.lat >= s && pos.lat <= n && pos.lon >= w && pos.lon <= e) || null;
+}
+
 const $ = (sel) => document.querySelector(sel);
 const els = {
   form: $('#search-form'), address: $('#address'), suggestions: $('#suggestions'),
   locate: $('#locate'), fuel: $('#fuel'), radius: $('#radius'),
   litres: $('#litres'), conso: $('#conso'),
   status: $('#status'), results: $('#results'), sortButtons: document.querySelectorAll('.sort button'),
+  notice: $('#overseas-notice'),
 };
 
 const state = {
   origin: null,        // { lat, lon, label }
   stations: [],
+  territory: null,     // territoire d'outre-mer en cours, sinon null (métropole)
   sort: 'cost',
   selectedId: null,
   requestId: 0,
@@ -165,6 +184,20 @@ async function fetchStations(origin, fuel, radiusKm) {
     .filter((s) => s.ageDays <= MAX_AGE_DAYS);
 }
 
+// Stations d'outre-mer : liste OpenStreetMap enregistrée dans data/stations-outre-mer.js
+// (voir scripts/maj-stations-outre-mer.py), filtrée ici par distance.
+function overseasStations(origin, radiusKm) {
+  return (window.STATIONS_OUTRE_MER || [])
+    .map((s) => {
+      const pos = { lat: s.lat, lon: s.lon };
+      return {
+        id: s.id, brand: s.marque, address: s.nom, city: s.adresse,
+        pos, automate24: s.h24, distance: haversineKm(origin, pos),
+      };
+    })
+    .filter((s) => s.distance <= radiusKm);
+}
+
 // Coût réel = prix du plein + carburant brûlé pour l'aller-retour jusqu'à la station
 function computeCosts() {
   const litres = Math.max(0, parseFloat(els.litres.value) || 0);
@@ -184,12 +217,69 @@ function sortedStations() {
 
 /* ---------- Rendu ---------- */
 
-function render() {
-  computeCosts();
-  const list = sortedStations();
+function clearStations() {
   stationLayer.clearLayers();
   markersById.clear();
   els.results.innerHTML = '';
+}
+
+function directionsLinks(pos) {
+  const dest = `${pos.lat},${pos.lon}`;
+  return `
+      <div class="actions">
+        <a href="https://www.google.com/maps/dir/?api=1&destination=${dest}" target="_blank" rel="noopener">Google Maps</a>
+        <a href="https://waze.com/ul?ll=${dest}&navigate=yes" target="_blank" rel="noopener">Waze</a>
+      </div>`;
+}
+
+function addListItem(s, html, className) {
+  const li = document.createElement('li');
+  li.className = className;
+  li.dataset.id = s.id;
+  li.innerHTML = html;
+  li.addEventListener('click', (e) => {
+    if (e.target.closest('a')) return;
+    selectStation(s.id, true);
+  });
+  els.results.appendChild(li);
+}
+
+// Outre-mer : pas de prix publiés, on classe par distance
+function renderOverseas() {
+  clearStations();
+  const list = [...state.stations].sort((a, b) => a.distance - b.distance);
+  list.forEach((s, i) => {
+    const isNearest = i === 0;
+    const pinText = escapeHtml((s.brand || '⛽').slice(0, 14));
+    const icon = L.divIcon({
+      className: '',
+      html: `<div class="price-pin dom-pin${isNearest ? ' best' : ''}">${pinText}</div>`,
+      iconSize: [80, 20],
+      iconAnchor: [40, 10],
+    });
+    const marker = L.marker([s.pos.lat, s.pos.lon], { icon, zIndexOffset: isNearest ? 1000 : -i })
+      .bindPopup(`<strong>${escapeHtml(s.address)}</strong>${s.city ? `<br>${escapeHtml(s.city)}` : ''}<br>${fmtKm(s.distance)}`)
+      .on('click', () => selectStation(s.id, false));
+    marker.addTo(stationLayer);
+    markersById.set(s.id, marker);
+
+    addListItem(s, `
+      <div class="addr">${isNearest ? '<span class="badge">Plus proche</span> ' : ''}${escapeHtml(s.address)}</div>
+      <div class="city">${escapeHtml([s.brand && s.brand !== s.address ? s.brand : '', s.city].filter(Boolean).join(' · ') || ' ')}</div>
+      <div class="meta">
+        <span>📏 ${fmtKm(s.distance)}</span>
+        ${s.automate24 ? '<span>🏧 24h/24</span>' : ''}
+      </div>
+      ${directionsLinks(s.pos)}`, `station dom${isNearest ? ' best' : ''}`);
+  });
+  if (state.selectedId && markersById.has(state.selectedId)) highlightCard(state.selectedId, false);
+}
+
+function render() {
+  if (state.territory) return renderOverseas();
+  computeCosts();
+  const list = sortedStations();
+  clearStations();
 
   if (!list.length) return;
 
@@ -219,11 +309,7 @@ function render() {
 
     // Carte dans la liste
     const saving = worstCost - s.totalCost;
-    const li = document.createElement('li');
-    li.className = `station${isBest ? ' best' : ''}`;
-    li.dataset.id = s.id;
-    const dest = `${s.pos.lat},${s.pos.lon}`;
-    li.innerHTML = `
+    addListItem(s, `
       <div class="addr">${isBest ? '<span class="badge">Top</span> ' : ''}${escapeHtml(s.address)}</div>
       <div class="price" style="color:${color}">${fmtPrice(s.price)} €<small>par litre</small></div>
       <div class="city">${escapeHtml(s.city)}</div>
@@ -234,15 +320,7 @@ function render() {
         ${s.updated ? `<span class="${s.ageDays > STALE_DAYS ? 'stale' : ''}">🕒 ${fmtAge(s.updated)}</span>` : ''}
         ${s.automate24 ? '<span>🏧 24h/24</span>' : ''}
       </div>
-      <div class="actions">
-        <a href="https://www.google.com/maps/dir/?api=1&destination=${dest}" target="_blank" rel="noopener">Google Maps</a>
-        <a href="https://waze.com/ul?ll=${dest}&navigate=yes" target="_blank" rel="noopener">Waze</a>
-      </div>`;
-    li.addEventListener('click', (e) => {
-      if (e.target.closest('a')) return;
-      selectStation(s.id, true);
-    });
-    els.results.appendChild(li);
+      ${directionsLinks(s.pos)}`, `station${isBest ? ' best' : ''}`);
   }
 
   if (state.selectedId && markersById.has(state.selectedId)) highlightCard(state.selectedId, false);
@@ -285,6 +363,13 @@ async function search() {
   else radiusCircle = L.circle(ll, { radius: radius * 1000, color: '#c62828', weight: 1, fillOpacity: 0.04, interactive: false }).addTo(map);
   map.fitBounds(radiusCircle.getBounds(), { padding: [10, 10] });
 
+  // Outre-mer : autre source de données, autre affichage
+  const territory = territoryAt(state.origin);
+  state.territory = territory;
+  document.body.classList.toggle('overseas', !!territory);
+  showOverseasNotice(territory);
+  if (territory) return searchOverseas(territory, radius);
+
   setStatus(`Recherche des stations ${FUEL_LABELS[fuel]} dans un rayon de ${radius} km…`);
   try {
     const stations = await fetchStations(state.origin, fuel, radius);
@@ -303,6 +388,29 @@ async function search() {
     console.error(err);
     setStatus('Impossible de récupérer les prix pour le moment. Réessayez dans quelques instants.', true);
   }
+}
+
+function searchOverseas(territory, radius) {
+  const stations = overseasStations(state.origin, radius);
+  state.stations = stations;
+  state.selectedId = null;
+  render();
+  setStatus(stations.length
+    ? `${stations.length} station${stations.length > 1 ? 's' : ''} · la plus proche à ${fmtKm(Math.min(...stations.map((s) => s.distance)))} · autour de ${state.origin.label}`
+    : `Aucune station trouvée dans un rayon de ${radius} km. Essayez un rayon plus grand.`);
+}
+
+function showOverseasNotice(territory) {
+  if (!territory) { els.notice.hidden = true; return; }
+  els.notice.innerHTML = territory.regulated
+    ? `<strong>🏝️ ${escapeHtml(territory.name)} : prix réglementés.</strong>
+       Les prix des carburants y sont plafonnés chaque mois par arrêté du préfet et sont en pratique
+       les mêmes dans toutes les stations : <strong>la plus proche est donc la moins chère</strong>.
+       Prix du mois sur le <a href="${territory.prefecture}" target="_blank" rel="noopener">site de la préfecture</a>.`
+    : `<strong>🏝️ ${escapeHtml(territory.name)}.</strong>
+       Les prix des carburants de ce territoire ne sont pas publiés en open data : les stations sont
+       classées par distance.`;
+  els.notice.hidden = false;
 }
 
 function setOrigin(origin) {
@@ -433,6 +541,18 @@ for (const input of [els.litres, els.conso]) {
 }
 els.sortButtons.forEach((b) => b.addEventListener('click', () => setSort(b.dataset.sort)));
 document.addEventListener('themechange', () => { if (state.stations.length) render(); });
+
+// Raccourcis vers chaque territoire d'outre-mer (centrés sur le chef-lieu)
+for (const t of TERRITORIES) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = t.name;
+  b.addEventListener('click', () => {
+    els.address.value = `${t.label}, ${t.name}`;
+    setOrigin({ lat: t.center[0], lon: t.center[1], label: `${t.label} (${t.name})` });
+  });
+  $('#overseas-links').appendChild(b);
+}
 
 /* ---------- Démarrage ---------- */
 
