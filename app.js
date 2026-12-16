@@ -8,7 +8,8 @@ const PAGE_SIZE = 100;      // max autorisé par l'API
 const MAX_STATIONS = 1000;  // plafond pour les grands rayons en zone dense
 const STALE_DAYS = 3;       // au-delà, le prix est signalé comme ancien
 const MAX_AGE_DAYS = 30;    // au-delà, la station est ignorée (probablement fermée)
-const ROAD_FACTOR = 1.3;    // vol d'oiseau → distance routière approximative
+const ROAD_FACTOR = 1.3;
+const LIST_STEP = 5;         // stations affichées dans la liste, puis « Voir plus » par 5    // vol d'oiseau → distance routière approximative
 
 const FUEL_LABELS = { gazole: 'Gazole', e10: 'SP95-E10', sp95: 'SP95', sp98: 'SP98', e85: 'E85', gplc: 'GPLc' };
 
@@ -36,12 +37,14 @@ const els = {
   litres: $('#litres'), conso: $('#conso'),
   status: $('#status'), results: $('#results'), sortButtons: document.querySelectorAll('.sort button'),
   notice: $('#overseas-notice'),
+  more: $('#more'),
 };
 
 const state = {
   origin: null,        // { lat, lon, label }
   stations: [],
-  territory: null,     // territoire d'outre-mer en cours, sinon null (métropole)
+  territory: null,
+  visible: LIST_STEP,  // nombre de stations visibles dans la liste     // territoire d'outre-mer en cours, sinon null (métropole)
   sort: 'cost',
   selectedId: null,
   requestId: 0,
@@ -218,6 +221,7 @@ function sortedStations() {
 /* ---------- Rendu ---------- */
 
 function clearStations() {
+  els.more.hidden = true;
   stationLayer.clearLayers();
   markersById.clear();
   els.results.innerHTML = '';
@@ -243,6 +247,20 @@ function addListItem(s, html, className) {
   });
   els.results.appendChild(li);
 }
+
+// Liste : seules les `state.visible` premières stations sont affichées, le bouton « Voir plus » montre les suivantes
+function applyListLimit() {
+  const items = [...els.results.children];
+  items.forEach((li, i) => { li.hidden = i >= state.visible; });
+  const remaining = items.length - Math.min(state.visible, items.length);
+  els.more.hidden = remaining <= 0;
+  els.more.textContent = `Voir plus (${remaining} autre${remaining > 1 ? 's' : ''})`;
+}
+
+els.more.addEventListener('click', () => {
+  state.visible += LIST_STEP;
+  applyListLimit();
+});
 
 // Outre-mer : pas de prix publiés, on classe par distance
 function renderOverseas() {
@@ -272,6 +290,7 @@ function renderOverseas() {
       </div>
       ${directionsLinks(s.pos)}`, `station dom${isNearest ? ' best' : ''}`);
   });
+  applyListLimit();
   if (state.selectedId && markersById.has(state.selectedId)) highlightCard(state.selectedId, false);
 }
 
@@ -323,12 +342,19 @@ function render() {
       ${directionsLinks(s.pos)}`, `station${isBest ? ' best' : ''}`);
   }
 
+  applyListLimit();
   if (state.selectedId && markersById.has(state.selectedId)) highlightCard(state.selectedId, false);
 }
 
 function highlightCard(id, scroll) {
   els.results.querySelectorAll('.station.selected').forEach((n) => n.classList.remove('selected'));
   const card = els.results.querySelector(`[data-id="${id}"]`);
+  if (card && card.hidden) {
+    // Station choisie sur la carte mais pas encore affichée : on ouvre la liste jusqu'à elle
+    const index = [...els.results.children].indexOf(card);
+    state.visible = Math.ceil((index + 1) / LIST_STEP) * LIST_STEP;
+    applyListLimit();
+  }
   if (card) {
     card.classList.add('selected');
     if (scroll) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -376,6 +402,7 @@ async function search() {
     if (reqId !== state.requestId) return; // une recherche plus récente a été lancée
     state.stations = stations;
     state.selectedId = null;
+    state.visible = LIST_STEP;
     render();
     if (!stations.length) {
       setStatus(`Aucune station ${FUEL_LABELS[fuel]} trouvée dans un rayon de ${radius} km. Essayez un rayon plus grand.`);
@@ -394,6 +421,7 @@ function searchOverseas(territory, radius) {
   const stations = overseasStations(state.origin, radius);
   state.stations = stations;
   state.selectedId = null;
+  state.visible = LIST_STEP;
   render();
   setStatus(stations.length
     ? `${stations.length} station${stations.length > 1 ? 's' : ''} · la plus proche à ${fmtKm(Math.min(...stations.map((s) => s.distance)))} · autour de ${state.origin.label}`
@@ -421,7 +449,7 @@ function setOrigin(origin) {
 function setSort(sort, rerender = true) {
   state.sort = sort;
   els.sortButtons.forEach((b) => b.classList.toggle('active', b.dataset.sort === sort));
-  if (rerender) { savePrefs(); render(); }
+  if (rerender) { state.visible = LIST_STEP; savePrefs(); render(); }
 }
 
 /* ---------- Géolocalisation ---------- */
