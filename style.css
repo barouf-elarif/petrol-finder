@@ -95,7 +95,7 @@ input, select, button { font: inherit; color: inherit; }
   color: #fff;
   padding: 18px 0 34px;
 }
-.topline { display: flex; justify-content: flex-end; margin-bottom: 6px; }
+.topline { display: flex; justify-content: flex-end; margin-bottom: 6px; position: relative; z-index: 5 !important; } /* le menu des thèmes passe au-dessus du reste de l'en-tête */
 .tag {
   display: inline-block;
   font-size: .8rem;
