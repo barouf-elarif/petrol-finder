@@ -1,6 +1,6 @@
 'use strict';
 
-// Thème : automatique (suit l'appareil), clair, sombre ou Aube éternelle (royaume doré de Ninjago). Le choix est gardé dans localStorage.
+// Thème : automatique (suit l'appareil), clair, sombre, Aurore boréale (ciel de nuit polaire, rideaux vert, turquoise et violet) ou Aube éternelle (royaume doré de Ninjago). Le choix est gardé dans localStorage.
 (() => {
   const KEY = 'petrol-finder:theme';
   const root = document.documentElement;
@@ -8,8 +8,8 @@
   const menu = document.querySelector('.theme-menu');
   const buttons = document.querySelectorAll('[data-theme-choice]');
 
-  const THEMES = ['light', 'dark', 'aube'];
-  const COULEUR_BARRE = { aube: '#f3bd62' };
+  const THEMES = ['light', 'dark', 'aurore', 'aube'];
+  const COULEUR_BARRE = { aurore: '#040a18', aube: '#f3bd62' };
 
   const stored = () => { try { return localStorage.getItem(KEY) || 'auto'; } catch { return 'auto'; } };
 
@@ -22,7 +22,7 @@
     document.dispatchEvent(new CustomEvent('themechange', { detail: { dark } }));
   }
 
-  window.isDarkTheme = () => root.dataset.theme === 'dark' || (!root.dataset.theme && media.matches);
+  window.isDarkTheme = () => root.dataset.theme === 'dark' || root.dataset.theme === 'aurore' || (!root.dataset.theme && media.matches);
 
   buttons.forEach((b) => b.addEventListener('click', () => {
     const choice = b.dataset.themeChoice;

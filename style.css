@@ -300,6 +300,94 @@ html[data-theme="dark"] .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg
   html:not([data-theme]) .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.9) contrast(.9) saturate(.7); }
 }
 
+/* ---------- Thème Aurore boréale : ciel de nuit polaire, voiles vert, turquoise et violet ---------- */
+html[data-theme="aurore"] {
+  --navy: #040a18;
+  --navy-light: #0b1a33;
+  --accent: #3ee6b0;
+  --accent-hover: #6ff0c6;
+  --accent-strong: #109c7a;
+  --bg: #060d1c;
+  --card: #0d1728;
+  --text: #d8e6f0;
+  --muted: #8fa3b8;
+  --border: #1c2d45;
+  --heading: #eefaff;
+  --chip-bg: #0f2a33;
+  --chip-text: #7ff3cf;
+  --input-bg: #081222;
+  --hero-input-bg: rgba(8, 18, 34, .75);
+  --hero-input-border: rgba(126, 243, 207, .35);
+  --focus: rgba(62, 230, 176, .45);
+  --shadow: 0 2px 14px rgba(0, 0, 0, .45);
+  --warn: #f0b45b;
+  --error: #ff8a9a;
+  color-scheme: dark;
+}
+
+/* Le ciel : dégradé de nuit + étoiles */
+html[data-theme="aurore"] .hero {
+  background:
+    url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221200%22%20height=%22380%22%20viewBox=%220%200%201200%20380%22%20preserveAspectRatio=%22xMidYMax%20slice%22%3E%20%3Cdefs%3E%3ClinearGradient%20id=%22l%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%232ee8a0%22%20stop-opacity=%22.28%22/%3E%3Cstop%20offset=%22.5%22%20stop-color=%22%2322c9c4%22%20stop-opacity=%22.1%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%2306122a%22%20stop-opacity=%220%22/%3E%3C/linearGradient%3E%3C/defs%3E%20%3Cpath%20d=%22M0%20312%20L90%20262%20L150%20286%20L250%20220%20L330%20276%20L420%20246%20L520%20292%20L640%20230%20L720%20270%20L800%20240%20L900%20288%20L1000%20236%20L1090%20272%20L1200%20248%20L1200%20330%20L0%20330%20Z%22%20fill=%22%231b3a5c%22/%3E%20%3Cpath%20d=%22M0%20312%20L90%20262%20L150%20286%20L250%20220%20L330%20276%20L420%20246%20L520%20292%20L640%20230%20L720%20270%20L800%20240%20L900%20288%20L1000%20236%20L1090%20272%20L1200%20248%20L1200%20262%20L1090%20284%20L1000%20250%20L900%20298%20L800%20254%20L720%20282%20L640%20244%20L520%20302%20L420%20258%20L330%20288%20L250%20234%20L150%20298%20L90%20274%20L0%20322%20Z%22%20fill=%22%232c5a7a%22%20opacity=%22.55%22/%3E%20%3Cg%20fill=%22%23e4f1fb%22%20opacity=%22.9%22%3E%3Cpath%20d=%22M250%20220%20L222%20241%20L236%20238%20L246%20245%20L256%20237%20L271%20239%20Z%22/%3E%3Cpath%20d=%22M640%20230%20L612%20251%20L626%20248%20L637%20255%20L648%20246%20L664%20248%20Z%22/%3E%3Cpath%20d=%22M1000%20236%20L976%20254%20L989%20251%20L999%20257%20L1009%20250%20L1022%20252%20Z%22/%3E%3Cpath%20d=%22M90%20262%20L72%20273%20L84%20271%20L92%20276%20L100%20270%20L106%20271%20Z%22/%3E%3C/g%3E%20%3Crect%20y=%22326%22%20width=%221200%22%20height=%2254%22%20fill=%22%23071328%22/%3E%20%3Crect%20y=%22326%22%20width=%221200%22%20height=%2254%22%20fill=%22url(%23l)%22/%3E%20%3Cg%20stroke=%22%23bff7e2%22%20stroke-width=%221%22%20opacity=%22.25%22%3E%3Cpath%20d=%22M80%20340%20H240%20M420%20352%20H600%20M760%20344%20H900%20M980%20360%20H1120%20M300%20368%20H380%22/%3E%3C/g%3E%20%3Cg%20fill=%22%2302060f%22%3E%20%3Cpath%20d=%22M0%20330%20L0%20300%20L10%20300%20L4%20290%20L12%20290%20L6%20278%20L14%20278%20L9%20266%20L18%20280%20L14%20280%20L22%20292%20L16%20292%20L26%20306%20L20%20306%20L30%20330%20Z%22/%3E%20%3Cpath%20d=%22M30%20330%20L36%20296%20L32%20296%20L40%20280%20L36%20280%20L44%20262%20L52%20280%20L48%20280%20L56%20296%20L52%20296%20L58%20330%20Z%22/%3E%20%3Cpath%20d=%22M60%20330%20L64%20306%20L61%20306%20L67%20292%20L64%20292%20L70%20280%20L76%20292%20L73%20292%20L79%20306%20L76%20306%20L80%20330%20Z%22/%3E%20%3Cpath%20d=%22M1100%20330%20L1106%20300%20L1102%20300%20L1110%20284%20L1106%20284%20L1114%20266%20L1122%20284%20L1118%20284%20L1126%20300%20L1122%20300%20L1128%20330%20Z%22/%3E%20%3Cpath%20d=%22M1128%20330%20L1132%20308%20L1129%20308%20L1135%20294%20L1132%20294%20L1138%20282%20L1144%20294%20L1141%20294%20L1147%20308%20L1144%20308%20L1148%20330%20Z%22/%3E%20%3Cpath%20d=%22M1150%20330%20L1156%20292%20L1152%20292%20L1160%20274%20L1156%20274%20L1166%20252%20L1176%20274%20L1172%20274%20L1180%20292%20L1176%20292%20L1182%20330%20Z%22/%3E%20%3Cpath%20d=%22M1178%20330%20L1182%20310%20L1180%20310%20L1186%20298%20L1183%20298%20L1190%20286%20L1196%20298%20L1193%20298%20L1200%20310%20L1200%20330%20Z%22/%3E%20%3Crect%20x=%220%22%20y=%22328%22%20width=%221200%22%20height=%223%22/%3E%20%3C/g%3E%20%3C/svg%3E") center bottom / cover no-repeat,
+    url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22300%22%20height=%22200%22%3E%3Cg%20fill=%22%23fff%22%3E%3Ccircle%20cx=%2220%22%20cy=%2230%22%20r=%22.9%22%20opacity=%22.9%22/%3E%3Ccircle%20cx=%2270%22%20cy=%22110%22%20r=%22.7%22%20opacity=%22.6%22/%3E%3Ccircle%20cx=%22130%22%20cy=%2220%22%20r=%221.2%22/%3E%3Ccircle%20cx=%22180%22%20cy=%2280%22%20r=%22.7%22%20opacity=%22.7%22/%3E%3Ccircle%20cx=%22240%22%20cy=%2240%22%20r=%221%22%20opacity=%22.85%22/%3E%3Ccircle%20cx=%22280%22%20cy=%22150%22%20r=%22.8%22%20opacity=%22.6%22/%3E%3Ccircle%20cx=%22110%22%20cy=%22170%22%20r=%22.6%22%20opacity=%22.5%22/%3E%3Ccircle%20cx=%22215%22%20cy=%22135%22%20r=%22.9%22%20opacity=%22.75%22/%3E%3Ccircle%20cx=%2245%22%20cy=%2275%22%20r=%22.5%22%20opacity=%22.5%22/%3E%3C/g%3E%3C/svg%3E") 0 0 / 300px 200px,
+    radial-gradient(ellipse 90% 60% at 50% 100%, rgba(46, 232, 160, .18), transparent 70%),
+    linear-gradient(180deg, #02040c 0%, #051026 55%, #0a1d3a 100%);
+  padding-bottom: 80px;
+}
+@media (max-width: 560px) {
+  html[data-theme="aurore"] .hero { background-size: auto 190px, 300px 200px, auto, auto; background-position: center bottom, 0 0, 0 0, 0 0; padding-bottom: 60px; }
+}
+/* Les rideaux de l'aurore (striés de rayons) ondulent et respirent lentement */
+html[data-theme="aurore"] .hero::before,
+html[data-theme="aurore"] .hero::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 18% 0;
+  pointer-events: none;
+  z-index: 0;
+  clip-path: inset(0); /* l'effet reste dans le bandeau, sans couper les menus déroulants */
+  mix-blend-mode: screen;
+  transform-origin: 50% 100%;
+  /* bords fondus : les rideaux s'effacent sur les côtés et vers le bas */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(180deg, #000 70%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(180deg, #000 70%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+html[data-theme="aurore"] .hero::before {
+  background: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221200%22%20height=%22380%22%20viewBox=%220%200%201200%20380%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id=%22v%22%20x1=%220%22%20y1=%221%22%20x2=%220%22%20y2=%220%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%237dffb8%22%20stop-opacity=%220%22/%3E%3Cstop%20offset=%22.06%22%20stop-color=%22%237dffb8%22%20stop-opacity=%22.95%22/%3E%3Cstop%20offset=%22.3%22%20stop-color=%22%232ee8a0%22%20stop-opacity=%22.7%22/%3E%3Cstop%20offset=%22.62%22%20stop-color=%22%2322c9c4%22%20stop-opacity=%22.35%22/%3E%3Cstop%20offset=%22.85%22%20stop-color=%22%239a6cff%22%20stop-opacity=%22.28%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23ff6fd0%22%20stop-opacity=%220%22/%3E%3C/linearGradient%3E%20%3ClinearGradient%20id=%22w%22%20x1=%220%22%20y1=%221%22%20x2=%220%22%20y2=%220%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23b48cff%22%20stop-opacity=%220%22/%3E%3Cstop%20offset=%22.08%22%20stop-color=%22%23c79bff%22%20stop-opacity=%22.6%22/%3E%3Cstop%20offset=%22.5%22%20stop-color=%22%238a5cf6%22%20stop-opacity=%22.3%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23ff7ad9%22%20stop-opacity=%220%22/%3E%3C/linearGradient%3E%20%3Cfilter%20id=%22n%22%20x=%220%22%20y=%220%22%20width=%22100%25%22%20height=%22100%25%22%3E%3CfeTurbulence%20type=%22fractalNoise%22%20baseFrequency=%220.045%200.0015%22%20numOctaves=%222%22%20seed=%227%22/%3E%3CfeColorMatrix%20type=%22matrix%22%20values=%220%200%200%200%201%200%200%200%200%201%200%200%200%200%201%202.6%200%200%200%20-0.55%22/%3E%3C/filter%3E%20%3Cmask%20id=%22m%22%3E%3Crect%20width=%221200%22%20height=%22380%22%20filter=%22url(%23n)%22/%3E%3C/mask%3E%20%3ClinearGradient%20id=%22t%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23fff%22%20stop-opacity=%220%22/%3E%3Cstop%20offset=%22.35%22%20stop-color=%22%23fff%22/%3E%3C/linearGradient%3E%20%3Cmask%20id=%22haut%22%3E%3Crect%20width=%221200%22%20height=%22380%22%20fill=%22url(%23t)%22/%3E%3C/mask%3E%20%3Cfilter%20id=%22f%22%20x=%22-5%25%22%20y=%22-10%25%22%20width=%22110%25%22%20height=%22120%25%22%3E%3CfeGaussianBlur%20stdDeviation=%223%201.5%22/%3E%3C/filter%3E%20%3C/defs%3E%20%3Cg%20mask=%22url(%23haut)%22%3E%3Cg%20mask=%22url(%23m)%22%20filter=%22url(%23f)%22%3E%20%3Cpath%20d=%22M-40%20170%20C120%20120%20220%20210%20380%20150%20C540%2090%20620%20190%20780%20130%20C930%2075%201040%20150%201240%20100%20L1240%20-20%20C1040%2030%20930%20-30%20780%2010%20C620%2060%20540%20-20%20380%2030%20C220%2080%20120%200%20-40%2050%20Z%22%20fill=%22url(%23v)%22/%3E%20%3Cpath%20d=%22M-40%20250%20C140%20200%20260%20270%20420%20225%20C600%20175%20700%20260%20860%20215%20C1000%20175%201100%20225%201240%20190%20L1240%2070%20C1100%20105%201000%2055%20860%2095%20C700%20140%20600%2055%20420%20105%20C260%20150%20140%2080%20-40%20130%20Z%22%20fill=%22url(%23v)%22%20opacity=%22.85%22/%3E%20%3Cpath%20d=%22M200%20120%20C320%2090%20420%20140%20560%20100%20C700%2060%20820%20110%20980%2080%20L980%20-10%20C820%2020%20700%20-30%20560%2010%20C420%2050%20320%200%20200%2030%20Z%22%20fill=%22url(%23w)%22/%3E%20%3C/g%3E%3C/g%3E%20%3C/svg%3E") center / cover no-repeat;
+  animation: aurore-a 14s ease-in-out infinite alternate;
+}
+html[data-theme="aurore"] .hero::after {
+  background: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221200%22%20height=%22380%22%20viewBox=%220%200%201200%20380%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id=%22v%22%20x1=%220%22%20y1=%221%22%20x2=%220%22%20y2=%220%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%237dffb8%22%20stop-opacity=%220%22/%3E%3Cstop%20offset=%22.06%22%20stop-color=%22%237dffb8%22%20stop-opacity=%22.95%22/%3E%3Cstop%20offset=%22.3%22%20stop-color=%22%232ee8a0%22%20stop-opacity=%22.7%22/%3E%3Cstop%20offset=%22.62%22%20stop-color=%22%2322c9c4%22%20stop-opacity=%22.35%22/%3E%3Cstop%20offset=%22.85%22%20stop-color=%22%239a6cff%22%20stop-opacity=%22.28%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23ff6fd0%22%20stop-opacity=%220%22/%3E%3C/linearGradient%3E%20%3ClinearGradient%20id=%22w%22%20x1=%220%22%20y1=%221%22%20x2=%220%22%20y2=%220%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23b48cff%22%20stop-opacity=%220%22/%3E%3Cstop%20offset=%22.08%22%20stop-color=%22%23c79bff%22%20stop-opacity=%22.6%22/%3E%3Cstop%20offset=%22.5%22%20stop-color=%22%238a5cf6%22%20stop-opacity=%22.3%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23ff7ad9%22%20stop-opacity=%220%22/%3E%3C/linearGradient%3E%20%3Cfilter%20id=%22n%22%20x=%220%22%20y=%220%22%20width=%22100%25%22%20height=%22100%25%22%3E%3CfeTurbulence%20type=%22fractalNoise%22%20baseFrequency=%220.045%200.0015%22%20numOctaves=%222%22%20seed=%227%22/%3E%3CfeColorMatrix%20type=%22matrix%22%20values=%220%200%200%200%201%200%200%200%200%201%200%200%200%200%201%202.6%200%200%200%20-0.55%22/%3E%3C/filter%3E%20%3Cmask%20id=%22m%22%3E%3Crect%20width=%221200%22%20height=%22380%22%20filter=%22url(%23n)%22/%3E%3C/mask%3E%20%3ClinearGradient%20id=%22t%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23fff%22%20stop-opacity=%220%22/%3E%3Cstop%20offset=%22.35%22%20stop-color=%22%23fff%22/%3E%3C/linearGradient%3E%20%3Cmask%20id=%22haut%22%3E%3Crect%20width=%221200%22%20height=%22380%22%20fill=%22url(%23t)%22/%3E%3C/mask%3E%20%3Cfilter%20id=%22f%22%20x=%22-5%25%22%20y=%22-10%25%22%20width=%22110%25%22%20height=%22120%25%22%3E%3CfeGaussianBlur%20stdDeviation=%223%201.5%22/%3E%3C/filter%3E%20%3C/defs%3E%20%3Cg%20mask=%22url(%23haut)%22%3E%3Cg%20mask=%22url(%23m)%22%20filter=%22url(%23f)%22%3E%20%3Cpath%20d=%22M-40%20170%20C120%20120%20220%20210%20380%20150%20C540%2090%20620%20190%20780%20130%20C930%2075%201040%20150%201240%20100%20L1240%20-20%20C1040%2030%20930%20-30%20780%2010%20C620%2060%20540%20-20%20380%2030%20C220%2080%20120%200%20-40%2050%20Z%22%20fill=%22url(%23v)%22/%3E%20%3Cpath%20d=%22M-40%20250%20C140%20200%20260%20270%20420%20225%20C600%20175%20700%20260%20860%20215%20C1000%20175%201100%20225%201240%20190%20L1240%2070%20C1100%20105%201000%2055%20860%2095%20C700%20140%20600%2055%20420%20105%20C260%20150%20140%2080%20-40%20130%20Z%22%20fill=%22url(%23v)%22%20opacity=%22.85%22/%3E%20%3Cpath%20d=%22M200%20120%20C320%2090%20420%20140%20560%20100%20C700%2060%20820%20110%20980%2080%20L980%20-10%20C820%2020%20700%20-30%20560%2010%20C420%2050%20320%200%20200%2030%20Z%22%20fill=%22url(%23w)%22/%3E%20%3C/g%3E%3C/g%3E%20%3C/svg%3E") center / cover no-repeat;
+  opacity: .45;
+  filter: blur(14px) hue-rotate(25deg);
+  animation: aurore-b 9s ease-in-out infinite alternate;
+}
+@keyframes aurore-a {
+  0%   { transform: translateX(-2%) scaleY(.94) skewX(-3deg); opacity: .8; }
+  50%  { opacity: 1; }
+  100% { transform: translateX(3%) scaleY(1.06) skewX(4deg); opacity: .9; }
+}
+@keyframes aurore-b {
+  from { transform: translateX(3%) scaleY(1.05) skewX(3deg); opacity: .3; }
+  to   { transform: translateX(-3%) scaleY(.95) skewX(-4deg); opacity: .6; }
+}
+html[data-theme="aurore"] .hero > .container { position: relative; z-index: 1; }
+html[data-theme="aurore"] .hero h1 {
+  background: linear-gradient(90deg, #ffffff 0%, #b7ffe9 45%, #d7c4ff 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: 0 0 28px rgba(62, 230, 176, .25);
+}
+html[data-theme="aurore"] .tag { background: rgba(62, 230, 176, .12); color: #b7ffe9; }
+html[data-theme="aurore"] .card h2 { border-image: linear-gradient(90deg, #3ee6b0, #2bd9d9, #8a5cf6) 1; }
+html[data-theme="aurore"] .station { border-left-color: #2bd9d9; }
+html[data-theme="aurore"] .station.best { border-left-color: #3ee6b0; }
+html[data-theme="aurore"] .leaflet-tile-pane { filter: invert(1) hue-rotate(190deg) brightness(.85) contrast(.9) saturate(.6); }
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="aurore"] .hero::before, html[data-theme="aurore"] .hero::after { animation: none; }
+}
+
 /* Aube éternelle : le royaume de Ninjago où le soleil ne finit jamais de se lever (ciel ambré, collines d'herbes dorées, pierres levées, torii et temple) */
 html[data-theme="aube"] {
   --navy: #5a3a14;
