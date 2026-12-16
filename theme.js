@@ -1,6 +1,6 @@
 'use strict';
 
-// Thème : automatique (suit l'appareil), clair, sombre, Éclipse (noir et rouge) ou Aurore (son inverse, blanc et rouge). Le choix est gardé dans localStorage.
+// Thème : automatique (suit l'appareil), clair ou sombre. Le choix est gardé dans localStorage.
 (() => {
   const KEY = 'petrol-finder:theme';
   const root = document.documentElement;
@@ -8,21 +8,18 @@
   const menu = document.querySelector('.theme-menu');
   const buttons = document.querySelectorAll('[data-theme-choice]');
 
-  const THEMES = ['light', 'dark', 'eclipse', 'aurore'];
-  const COULEUR_BARRE = { eclipse: '#000000', aurore: '#ffffff' };
-
   const stored = () => { try { return localStorage.getItem(KEY) || 'auto'; } catch { return 'auto'; } };
 
   function apply(choice) {
-    if (THEMES.includes(choice)) root.dataset.theme = choice;
+    if (choice === 'light' || choice === 'dark') root.dataset.theme = choice;
     else delete root.dataset.theme;
     buttons.forEach((b) => b.classList.toggle('active', b.dataset.themeChoice === choice));
     const dark = window.isDarkTheme();
-    document.querySelector('meta[name="theme-color"]').content = COULEUR_BARRE[choice] || (dark ? '#1a090b' : '#3b0d12');
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#1a090b' : '#3b0d12';
     document.dispatchEvent(new CustomEvent('themechange', { detail: { dark } }));
   }
 
-  window.isDarkTheme = () => root.dataset.theme === 'dark' || root.dataset.theme === 'eclipse' || (!root.dataset.theme && media.matches);
+  window.isDarkTheme = () => root.dataset.theme === 'dark' || (!root.dataset.theme && media.matches);
 
   buttons.forEach((b) => b.addEventListener('click', () => {
     const choice = b.dataset.themeChoice;

@@ -7,7 +7,7 @@
   <meta name="description" content="Trouvez la station essence la moins chère et la plus proche en France, avec les prix officiels en temps réel.">
   <meta name="theme-color" content="#3b0d12">
   <!-- Applique le thème avant l'affichage pour éviter un flash clair en mode sombre -->
-  <script>try { var m = location.search.match(/[?&]theme=(light|dark|eclipse|aurore|auto)/); if (m) localStorage.setItem('petrol-finder:theme', m[1]); var t = localStorage.getItem('petrol-finder:theme'); if (['light', 'dark', 'eclipse', 'aurore'].indexOf(t) > -1) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <script>try { var m = location.search.match(/[?&]theme=(light|dark|auto)/); if (m) localStorage.setItem('petrol-finder:theme', m[1]); var t = localStorage.getItem('petrol-finder:theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="style.css">
@@ -22,8 +22,6 @@
           <button type="button" data-theme-choice="auto">💻 Automatique</button>
           <button type="button" data-theme-choice="light">☀️ Clair</button>
           <button type="button" data-theme-choice="dark">🌙 Sombre</button>
-          <button type="button" data-theme-choice="eclipse">🌑 Éclipse</button>
-          <button type="button" data-theme-choice="aurore">🌕 Aurore</button>
         </div>
       </details>
     </div>
