@@ -459,6 +459,17 @@ html[data-theme="aube"] .leaflet-tile-pane { filter: sepia(.3) saturate(1.1) bri
   transition: background .15s, border-color .15s;
 }
 .overseas-links button:hover { background: rgba(255, 255, 255, .22); border-color: #fff; }
+/* Sur téléphone : une seule ligne qui défile horizontalement au lieu de 3-4 lignes */
+@media (max-width: 560px) {
+  .overseas-links {
+    flex-wrap: nowrap; overflow-x: auto; margin: 12px -20px 0; padding: 0 20px 2px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+    mask-image: linear-gradient(90deg, #000 85%, transparent);
+  }
+  .overseas-links::-webkit-scrollbar { display: none; }
+  .overseas-links span, .overseas-links button { flex: none; white-space: nowrap; }
+}
 
 .notice {
   background: var(--chip-bg); color: var(--text);
