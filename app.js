@@ -542,16 +542,31 @@ for (const input of [els.litres, els.conso]) {
 els.sortButtons.forEach((b) => b.addEventListener('click', () => setSort(b.dataset.sort)));
 document.addEventListener('themechange', () => { if (state.stations.length) render(); });
 
-// Raccourcis vers chaque territoire d'outre-mer (centrés sur le chef-lieu)
+// Raccourcis vers chaque territoire d'outre-mer (centrés sur le chef-lieu),
+// cachés derrière un bouton « Outre-mer » qui ouvre et ferme la liste
+const overseasBox = $('#overseas-links');
+const overseasToggle = document.createElement('button');
+overseasToggle.type = 'button';
+overseasToggle.className = 'overseas-toggle';
+overseasToggle.textContent = '🌴 Outre-mer';
+overseasToggle.setAttribute('aria-expanded', 'false');
+const setOverseasOpen = (open) => {
+  overseasBox.classList.toggle('open', open);
+  overseasToggle.setAttribute('aria-expanded', String(open));
+};
+overseasToggle.addEventListener('click', () => setOverseasOpen(!overseasBox.classList.contains('open')));
+overseasBox.replaceChildren(overseasToggle);
 for (const t of TERRITORIES) {
   const b = document.createElement('button');
   b.type = 'button';
+  b.className = 'overseas-territory';
   b.textContent = t.name;
   b.addEventListener('click', () => {
     els.address.value = `${t.label}, ${t.name}`;
     setOrigin({ lat: t.center[0], lon: t.center[1], label: `${t.label} (${t.name})` });
+    setOverseasOpen(false);
   });
-  $('#overseas-links').appendChild(b);
+  overseasBox.appendChild(b);
 }
 
 /* ---------- Démarrage ---------- */

@@ -459,6 +459,11 @@ html[data-theme="aube"] .leaflet-tile-pane { filter: sepia(.3) saturate(1.1) bri
   transition: background .15s, border-color .15s;
 }
 .overseas-links button:hover { background: rgba(255, 255, 255, .22); border-color: #fff; }
+/* Les territoires n'apparaissent qu'après un appui sur « Outre-mer » */
+.overseas-links:not(.open) .overseas-territory { display: none; }
+.overseas-toggle { font-weight: 600; }
+.overseas-toggle::after { content: " ▾"; display: inline-block; transition: transform .15s; }
+.overseas-links.open .overseas-toggle::after { transform: rotate(180deg); }
 /* Sur téléphone : une seule ligne qui défile horizontalement au lieu de 3-4 lignes */
 @media (max-width: 560px) {
   .overseas-links {
