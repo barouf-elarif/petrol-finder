@@ -1,10 +1,10 @@
 'use strict';
 
-// Service worker de PleinMalin : rend le site installable comme une appli.
+// Service worker de Petrol Finder : rend le site installable comme une appli.
 // Stratégie « réseau d'abord » : on charge toujours la version en ligne (pas de vieille version bloquée
 // sur le téléphone) et on ne se sert de la copie enregistrée que hors connexion.
 // Les prix et adresses (autres sites) ne passent pas par ici : ils sont toujours demandés en direct.
-const CACHE = 'pleinmalin-v2';
+const CACHE = 'petrol-finder-v3';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'i18n.js', 'theme.js', 'logo.svg', 'data/stations-outre-mer.js'];
 
 self.addEventListener('install', (e) => {

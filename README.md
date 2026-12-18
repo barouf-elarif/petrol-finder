@@ -1,4 +1,4 @@
-# ⛽ PleinMalin
+# ⛽ Petrol Finder
 
 Application web pour trouver la station essence **la moins chère et la plus proche** en France, avec les prix officiels mis à jour en continu.
 
