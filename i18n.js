@@ -59,7 +59,7 @@
 
   function translatePage() {
     document.documentElement.lang = lang;
-    document.title = tr(document.title, 'Yang — the cheapest fuel near you');
+    document.title = tr(document.title, 'PleinMalin — the cheapest fuel near you');
     const desc = document.querySelector('meta[name="description"]');
     if (desc) desc.content = tr(desc.content, 'Find the cheapest and nearest petrol station in France, with official real-time prices.');
     if (lang !== 'en') return;
