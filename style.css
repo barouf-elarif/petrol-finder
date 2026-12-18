@@ -499,3 +499,12 @@ body.overseas .metro-only { display: none !important; }
 }
 .more-btn:hover { background: var(--chip-bg); }
 .more-btn[hidden] { display: none; }
+
+/* ---------- Bouton de langue (FR / EN), à côté du menu des thèmes ---------- */
+.lang-btn {
+  height: 28px; padding: 0 10px; margin-right: 8px; border-radius: 5px; cursor: pointer;
+  background: transparent; color: #fff; font: inherit; font-size: .85rem; font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, .35);
+  transition: border-color .15s, background .15s;
+}
+.lang-btn:hover { background: rgba(255, 255, 255, .08); }

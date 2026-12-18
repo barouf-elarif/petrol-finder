@@ -11,15 +11,19 @@ const MAX_AGE_DAYS = 30;    // au-delà, la station est ignorée (probablement f
 const ROAD_FACTOR = 1.3;
 const LIST_STEP = 5;         // stations affichées dans la liste, puis « Voir plus » par 5    // vol d'oiseau → distance routière approximative
 
-const FUEL_LABELS = { gazole: 'Gazole', e10: 'SP95-E10', sp95: 'SP95', sp98: 'SP98', e85: 'E85', gplc: 'GPLc' };
+// Traduction : window.tr(fr, en) vient de i18n.js (français si ce fichier manque)
+const tr = window.tr || ((fr) => fr);
+const EN = window.LANG === 'en';
+
+const FUEL_LABELS = { gazole: tr('Gazole', 'Diesel'), e10: 'SP95-E10', sp95: 'SP95', sp98: 'SP98', e85: 'E85', gplc: tr('GPLc', 'LPG') };
 
 // Outre-mer : absent du flux officiel des prix. Les stations viennent d'OpenStreetMap.
 // bbox = [sud, ouest, nord, est] ; regulated = prix plafonnés chaque mois par arrêté préfectoral.
 const TERRITORIES = [
   { code: '971', name: 'Guadeloupe', bbox: [15.8, -61.9, 16.55, -60.95], center: [16.2411, -61.5331], label: 'Pointe-à-Pitre', regulated: true, prefecture: 'https://www.guadeloupe.gouv.fr' },
   { code: '972', name: 'Martinique', bbox: [14.38, -61.25, 14.9, -60.8], center: [14.6037, -61.0731], label: 'Fort-de-France', regulated: true, prefecture: 'https://www.martinique.gouv.fr' },
-  { code: '973', name: 'Guyane', bbox: [2.1, -54.6, 5.8, -51.6], center: [4.9372, -52.326], label: 'Cayenne', regulated: true, prefecture: 'https://www.guyane.gouv.fr' },
-  { code: '974', name: 'La Réunion', bbox: [-21.4, 55.2, -20.85, 55.85], center: [-20.8823, 55.4504], label: 'Saint-Denis', regulated: true, prefecture: 'https://www.reunion.gouv.fr' },
+  { code: '973', name: tr('Guyane', 'French Guiana'), bbox: [2.1, -54.6, 5.8, -51.6], center: [4.9372, -52.326], label: 'Cayenne', regulated: true, prefecture: 'https://www.guyane.gouv.fr' },
+  { code: '974', name: tr('La Réunion', 'Réunion'), bbox: [-21.4, 55.2, -20.85, 55.85], center: [-20.8823, 55.4504], label: 'Saint-Denis', regulated: true, prefecture: 'https://www.reunion.gouv.fr' },
   { code: '976', name: 'Mayotte', bbox: [-13.05, 44.95, -12.6, 45.35], center: [-12.7806, 45.2279], label: 'Mamoudzou', regulated: true, prefecture: 'https://www.mayotte.gouv.fr' },
   { code: '975', name: 'Saint-Pierre-et-Miquelon', bbox: [46.7, -56.45, 47.15, -56.1], center: [46.7811, -56.1764], label: 'Saint-Pierre', regulated: true, prefecture: 'https://www.saint-pierre-et-miquelon.gouv.fr' },
   { code: '977', name: 'Saint-Barthélemy', bbox: [17.86, -62.96, 17.97, -62.78], center: [17.8968, -62.8498], label: 'Gustavia', regulated: false },
@@ -70,7 +74,7 @@ let radiusCircle = null;
 const markersById = new Map();
 
 map.on('click', (e) => {
-  setOrigin({ lat: e.latlng.lat, lon: e.latlng.lng, label: 'Point choisi sur la carte' });
+  setOrigin({ lat: e.latlng.lat, lon: e.latlng.lng, label: tr('Point choisi sur la carte', 'point picked on the map') });
 });
 
 /* ---------- Utilitaires ---------- */
@@ -88,17 +92,18 @@ function haversineKm(a, b) {
   return 2 * R * Math.asin(Math.sqrt(h));
 }
 
-const fmtPrice = (p) => p.toFixed(3).replace('.', ',');
-const fmtEuros = (v) => v.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
-const fmtKm = (d) => (d < 1 ? `${Math.round(d * 1000)} m` : `${d.toFixed(1).replace('.', ',')} km`);
+const dec = (txt) => (EN ? txt : txt.replace('.', ','));
+const fmtPrice = (p) => dec(p.toFixed(3));
+const fmtEuros = (v) => v.toLocaleString(EN ? 'en-GB' : 'fr-FR', { style: 'currency', currency: 'EUR' });
+const fmtKm = (d) => (d < 1 ? `${Math.round(d * 1000)} m` : `${dec(d.toFixed(1))} km`);
 
 function fmtAge(date) {
   const mins = (Date.now() - date.getTime()) / 60000;
-  if (mins < 60) return `il y a ${Math.max(1, Math.round(mins))} min`;
+  if (mins < 60) { const m = Math.max(1, Math.round(mins)); return tr(`il y a ${m} min`, `${m} min ago`); }
   const hours = mins / 60;
-  if (hours < 24) return `il y a ${Math.round(hours)} h`;
+  if (hours < 24) { const h = Math.round(hours); return tr(`il y a ${h} h`, `${h} h ago`); }
   const days = Math.round(hours / 24);
-  return `il y a ${days} jour${days > 1 ? 's' : ''}`;
+  return tr(`il y a ${days} jour${days > 1 ? 's' : ''}`, `${days} day${days > 1 ? 's' : ''} ago`);
 }
 
 function debounce(fn, ms) {
@@ -254,7 +259,7 @@ function applyListLimit() {
   items.forEach((li, i) => { li.hidden = i >= state.visible; });
   const remaining = items.length - Math.min(state.visible, items.length);
   els.more.hidden = remaining <= 0;
-  els.more.textContent = `Voir plus (${remaining} autre${remaining > 1 ? 's' : ''})`;
+  els.more.textContent = tr(`Voir plus (${remaining} autre${remaining > 1 ? 's' : ''})`, `Show more (${remaining} more)`);
 }
 
 els.more.addEventListener('click', () => {
@@ -282,7 +287,7 @@ function renderOverseas() {
     markersById.set(s.id, marker);
 
     addListItem(s, `
-      <div class="addr">${isNearest ? '<span class="badge">Plus proche</span> ' : ''}${escapeHtml(s.address)}</div>
+      <div class="addr">${isNearest ? `<span class="badge">${tr('Plus proche', 'Nearest')}</span> ` : ''}${escapeHtml(s.address)}</div>
       <div class="city">${escapeHtml([s.brand && s.brand !== s.address ? s.brand : '', s.city].filter(Boolean).join(' · ') || ' ')}</div>
       <div class="meta">
         <span>📏 ${fmtKm(s.distance)}</span>
@@ -330,12 +335,12 @@ function render() {
     const saving = worstCost - s.totalCost;
     addListItem(s, `
       <div class="addr">${isBest ? '<span class="badge">Top</span> ' : ''}${escapeHtml(s.address)}</div>
-      <div class="price" style="color:${color}">${fmtPrice(s.price)} €<small>par litre</small></div>
+      <div class="price" style="color:${color}">${fmtPrice(s.price)} €<small>${tr('par litre', 'per litre')}</small></div>
       <div class="city">${escapeHtml(s.city)}</div>
       <div class="meta">
         <span>📏 ${fmtKm(s.distance)}</span>
-        ${litres ? `<span title="Plein ${fmtEuros(s.fillCost)} + trajet aller-retour ${fmtEuros(s.tripCost)}">🧾 ${fmtEuros(s.totalCost)} le plein + trajet</span>` : ''}
-        ${litres && saving >= 0.5 ? `<span>💰 −${fmtEuros(saving)} vs. le pire</span>` : ''}
+        ${litres ? `<span title="${tr(`Plein ${fmtEuros(s.fillCost)} + trajet aller-retour ${fmtEuros(s.tripCost)}`, `Fill-up ${fmtEuros(s.fillCost)} + round trip ${fmtEuros(s.tripCost)}`)}">🧾 ${fmtEuros(s.totalCost)} ${tr('le plein + trajet', 'fill-up + trip')}</span>` : ''}
+        ${litres && saving >= 0.5 ? `<span>💰 −${fmtEuros(saving)} ${tr('vs. le pire', 'vs. the worst')}</span>` : ''}
         ${s.updated ? `<span class="${s.ageDays > STALE_DAYS ? 'stale' : ''}">🕒 ${fmtAge(s.updated)}</span>` : ''}
         ${s.automate24 ? '<span>🏧 24h/24</span>' : ''}
       </div>
@@ -384,7 +389,7 @@ async function search() {
   const ll = [state.origin.lat, state.origin.lon];
   if (originMarker) originMarker.setLatLng(ll); else originMarker = L.circleMarker(ll, {
     radius: 8, color: '#fff', weight: 3, fillColor: '#1a73e8', fillOpacity: 1,
-  }).addTo(map).bindTooltip('Vous êtes ici');
+  }).addTo(map).bindTooltip(tr('Vous êtes ici', 'You are here'));
   if (radiusCircle) radiusCircle.setLatLng(ll).setRadius(radius * 1000);
   else radiusCircle = L.circle(ll, { radius: radius * 1000, color: '#c62828', weight: 1, fillOpacity: 0.04, interactive: false }).addTo(map);
   map.fitBounds(radiusCircle.getBounds(), { padding: [10, 10] });
@@ -396,7 +401,7 @@ async function search() {
   showOverseasNotice(territory);
   if (territory) return searchOverseas(territory, radius);
 
-  setStatus(`Recherche des stations ${FUEL_LABELS[fuel]} dans un rayon de ${radius} km…`);
+  setStatus(tr(`Recherche des stations ${FUEL_LABELS[fuel]} dans un rayon de ${radius} km…`, `Looking for ${FUEL_LABELS[fuel]} stations within ${radius} km…`));
   try {
     const stations = await fetchStations(state.origin, fuel, radius);
     if (reqId !== state.requestId) return; // une recherche plus récente a été lancée
@@ -405,15 +410,19 @@ async function search() {
     state.visible = LIST_STEP;
     render();
     if (!stations.length) {
-      setStatus(`Aucune station ${FUEL_LABELS[fuel]} trouvée dans un rayon de ${radius} km. Essayez un rayon plus grand.`);
+      setStatus(tr(`Aucune station ${FUEL_LABELS[fuel]} trouvée dans un rayon de ${radius} km. Essayez un rayon plus grand.`, `No ${FUEL_LABELS[fuel]} station found within ${radius} km. Try a larger radius.`));
     } else {
       const cheapest = Math.min(...stations.map((s) => s.price));
-      setStatus(`${stations.length} station${stations.length > 1 ? 's' : ''} ${FUEL_LABELS[fuel]} · moins cher : ${fmtPrice(cheapest)} €/L · autour de ${state.origin.label}`);
+      const n = stations.length;
+      setStatus(tr(
+        `${n} station${n > 1 ? 's' : ''} ${FUEL_LABELS[fuel]} · moins cher : ${fmtPrice(cheapest)} €/L · autour de ${state.origin.label}`,
+        `${n} ${FUEL_LABELS[fuel]} station${n > 1 ? 's' : ''} · cheapest: €${fmtPrice(cheapest)}/L · around ${state.origin.label}`,
+      ));
     }
   } catch (err) {
     if (reqId !== state.requestId) return;
     console.error(err);
-    setStatus('Impossible de récupérer les prix pour le moment. Réessayez dans quelques instants.', true);
+    setStatus(tr('Impossible de récupérer les prix pour le moment. Réessayez dans quelques instants.', 'Prices are unavailable right now. Please try again in a moment.'), true);
   }
 }
 
@@ -423,21 +432,34 @@ function searchOverseas(territory, radius) {
   state.selectedId = null;
   state.visible = LIST_STEP;
   render();
-  setStatus(stations.length
-    ? `${stations.length} station${stations.length > 1 ? 's' : ''} · la plus proche à ${fmtKm(Math.min(...stations.map((s) => s.distance)))} · autour de ${state.origin.label}`
-    : `Aucune station trouvée dans un rayon de ${radius} km. Essayez un rayon plus grand.`);
+  const n = stations.length;
+  const nearest = n ? fmtKm(Math.min(...stations.map((s) => s.distance))) : '';
+  setStatus(n
+    ? tr(`${n} station${n > 1 ? 's' : ''} · la plus proche à ${nearest} · autour de ${state.origin.label}`,
+      `${n} station${n > 1 ? 's' : ''} · nearest ${nearest} away · around ${state.origin.label}`)
+    : tr(`Aucune station trouvée dans un rayon de ${radius} km. Essayez un rayon plus grand.`,
+      `No station found within ${radius} km. Try a larger radius.`));
 }
 
 function showOverseasNotice(territory) {
   if (!territory) { els.notice.hidden = true; return; }
+  const name = escapeHtml(territory.name);
+  const link = (txt) => `<a href="${territory.prefecture}" target="_blank" rel="noopener">${txt}</a>`;
   els.notice.innerHTML = territory.regulated
-    ? `<strong>🏝️ ${escapeHtml(territory.name)} : prix réglementés.</strong>
+    ? tr(`<strong>🏝️ ${name} : prix réglementés.</strong>
        Les prix des carburants y sont plafonnés chaque mois par arrêté du préfet et sont en pratique
        les mêmes dans toutes les stations : <strong>la plus proche est donc la moins chère</strong>.
-       Prix du mois sur le <a href="${territory.prefecture}" target="_blank" rel="noopener">site de la préfecture</a>.`
-    : `<strong>🏝️ ${escapeHtml(territory.name)}.</strong>
+       Prix du mois sur le ${link('site de la préfecture')}.`,
+      `<strong>🏝️ ${name}: regulated prices.</strong>
+       Fuel prices here are capped every month by the prefect and are in practice
+       the same at every station: <strong>so the nearest one is the cheapest</strong>.
+       This month's prices are on the ${link('prefecture website')}.`)
+    : tr(`<strong>🏝️ ${name}.</strong>
        Les prix des carburants de ce territoire ne sont pas publiés en open data : les stations sont
-       classées par distance.`;
+       classées par distance.`,
+      `<strong>🏝️ ${name}.</strong>
+       Fuel prices for this territory are not published as open data, so stations are
+       sorted by distance.`);
   els.notice.hidden = false;
 }
 
@@ -454,21 +476,23 @@ function setSort(sort, rerender = true) {
 
 /* ---------- Géolocalisation ---------- */
 
+const MY_POSITION = tr('votre position', 'your location');
+
 function locate() {
   if (!navigator.geolocation) {
-    setStatus('La géolocalisation n\'est pas disponible sur cet appareil.', true);
+    setStatus(tr('La géolocalisation n\'est pas disponible sur cet appareil.', 'Location is not available on this device.'), true);
     return;
   }
-  setStatus('Localisation en cours…');
+  setStatus(tr('Localisation en cours…', 'Finding your location…'));
   navigator.geolocation.getCurrentPosition(
     (pos) => {
       els.address.value = '';
-      setOrigin({ lat: pos.coords.latitude, lon: pos.coords.longitude, label: 'votre position' });
+      setOrigin({ lat: pos.coords.latitude, lon: pos.coords.longitude, label: MY_POSITION });
     },
     (err) => {
       const msg = err.code === err.PERMISSION_DENIED
-        ? 'Accès à la position refusé. Saisissez une adresse à la place.'
-        : 'Position introuvable. Saisissez une adresse à la place.';
+        ? tr('Accès à la position refusé. Saisissez une adresse à la place.', 'Location access denied. Please enter an address instead.')
+        : tr('Position introuvable. Saisissez une adresse à la place.', 'Location not found. Please enter an address instead.');
       setStatus(msg, true);
     },
     { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 },
@@ -553,9 +577,9 @@ els.form.addEventListener('submit', async (e) => {
   try {
     const [first] = await geocode(q, 1);
     if (first) chooseSuggestion(first);
-    else setStatus(`Adresse « ${q} » introuvable.`, true);
+    else setStatus(tr(`Adresse « ${q} » introuvable.`, `Address “${q}” not found.`), true);
   } catch {
-    setStatus('Le service d\'adresses ne répond pas. Réessayez ou utilisez votre position.', true);
+    setStatus(tr('Le service d\'adresses ne répond pas. Réessayez ou utilisez votre position.', 'The address service is not responding. Try again or use your location.'), true);
   }
 });
 
@@ -576,7 +600,7 @@ const overseasBox = $('#overseas-links');
 const overseasToggle = document.createElement('button');
 overseasToggle.type = 'button';
 overseasToggle.className = 'overseas-toggle';
-overseasToggle.textContent = '🌴 Outre-mer';
+overseasToggle.textContent = tr('🌴 Outre-mer', '🌴 Overseas');
 overseasToggle.setAttribute('aria-expanded', 'false');
 const setOverseasOpen = (open) => {
   overseasBox.classList.toggle('open', open);
@@ -611,9 +635,9 @@ if (urlParams.get('q')) {
   const q = urlParams.get('q');
   els.address.value = q;
   geocode(q, 1)
-    .then(([first]) => (first ? chooseSuggestion(first) : setStatus(`Adresse « ${q} » introuvable.`, true)))
-    .catch(() => setStatus('Le service d\'adresses ne répond pas.', true));
+    .then(([first]) => (first ? chooseSuggestion(first) : setStatus(tr(`Adresse « ${q} » introuvable.`, `Address “${q}” not found.`), true)))
+    .catch(() => setStatus(tr('Le service d\'adresses ne répond pas.', 'The address service is not responding.'), true));
 } else if (prefs.origin && typeof prefs.origin.lat === 'number') {
-  if (prefs.origin.label !== 'votre position') els.address.value = prefs.origin.label;
+  if (!['votre position', 'your location'].includes(prefs.origin.label)) els.address.value = prefs.origin.label;
   setOrigin(prefs.origin);
 }
