@@ -9,8 +9,8 @@
        avec une goutte d'or brillante, sur fond rouge -->
   <rect width="64" height="64" rx="14" fill="#c62828"/>
   <g>
-  <g transform="rotate(10 32 35) translate(32 32) scale(.94) translate(-32 -35)">
-    <g transform="translate(64 0) scale(-1 1)" fill="#1c1c1e" stroke="#1c1c1e" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(1 -2) rotate(22 32 35) translate(32 32) scale(0.85) translate(-32 -35)">
+      <g transform="translate(64 0) scale(-1 1)" fill="#1c1c1e" stroke="#1c1c1e" stroke-linecap="round" stroke-linejoin="round">
     <path d="M26 18.5 L14 20.5 Q9.5 21.3 8.4 26" fill="none" stroke-width="4.6"/>
     <path d="M23 15 Q23 13 25 13 H43 Q49.5 13 50.8 19.5 L52 25.5 H25 Q23 25.5 23 23.5 Z" stroke="none"/>
     <path d="M40.5 24 H52.2 L55.4 45.5 Q56 50 51.6 50 H47.8 Q44.2 50 43.7 46.4 Z" stroke="none"/>
@@ -18,10 +18,10 @@
     <path d="M30 29.5 H41" fill="none" stroke-width="3.4"/>
     <path d="M50 50 Q50.8 56.5 57.5 56.5" fill="none" stroke-width="4.4"/>
   </g>
-  </g>
-  <g>
-    <path d="M55.3 33 Q51.4 38.2 51.4 40.6 A3.9 3.9 0 0 0 59.2 40.6 Q59.2 38.2 55.3 33 Z" fill="url(#or)" stroke="#8a5d00" stroke-width=".6"/>
-    <path d="M53.3 39.6 Q53.5 37.6 54.9 36.2" fill="none" stroke="#fffbe6" stroke-width="1.1" stroke-linecap="round" opacity=".9"/>
-  </g>
+    </g>
+    <g transform="translate(55.6 40)">
+      <path d="M0 0 Q-3.9 5.2 -3.9 7.6 A3.9 3.9 0 0 0 3.9 7.6 Q3.9 5.2 0 0 Z" fill="url(#or)" stroke="#8a5d00" stroke-width=".6"/>
+      <path d="M-2 6.6 Q-1.8 4.6 -0.4 3.2" fill="none" stroke="#fffbe6" stroke-width="1.1" stroke-linecap="round" opacity=".9"/>
+    </g>
   </g>
 </svg>
