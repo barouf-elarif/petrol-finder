@@ -641,3 +641,9 @@ if (urlParams.get('q')) {
   if (!['votre position', 'your location'].includes(prefs.origin.label)) els.address.value = prefs.origin.label;
   setOrigin(prefs.origin);
 }
+
+/* ---------- Appli installable (téléphone / ordinateur) ---------- */
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('sw.js').catch((err) => console.error('Service worker :', err));
+}
