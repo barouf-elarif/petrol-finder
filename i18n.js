@@ -1,7 +1,7 @@
 'use strict';
 
 // Langue du site : français (par défaut) ou anglais.
-// Choix gardé dans localStorage, forçable avec ?lang=en / ?lang=fr ; sinon on suit la langue du navigateur.
+// Choix gardé dans localStorage, forçable avec ?lang=en / ?lang=fr ; sinon français.
 // Le texte fixe de la page est traduit ici ; les messages générés par app.js passent par window.tr(fr, en).
 (() => {
   const KEY = 'petrol-finder:lang';
@@ -11,10 +11,8 @@
     if (fromUrl === 'fr' || fromUrl === 'en') localStorage.setItem(KEY, fromUrl);
     lang = localStorage.getItem(KEY);
   } catch { /* stockage indisponible */ }
-  if (lang !== 'fr' && lang !== 'en') {
-    if (fromUrl === 'fr' || fromUrl === 'en') lang = fromUrl;
-    else lang = /^fr/i.test(navigator.language || 'fr') ? 'fr' : 'en';
-  }
+  // Français par défaut, quelle que soit la langue du téléphone : l'anglais seulement si on le choisit
+  if (lang !== 'fr' && lang !== 'en') lang = fromUrl === 'en' ? 'en' : 'fr';
 
   window.LANG = lang;
   window.tr = (fr, en) => (lang === 'en' ? en : fr);
