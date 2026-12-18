@@ -4,18 +4,19 @@
       <stop offset="0" stop-color="#fff6c2"/><stop offset=".35" stop-color="#ffd54a"/>
       <stop offset=".7" stop-color="#e0a412"/><stop offset="1" stop-color="#9a6a00"/>
     </linearGradient>
+    <clipPath id="cadre"><rect width="64" height="64" rx="14"/></clipPath>
   </defs>
-  <!-- Logo Petrol Finder : pistolet de pompe à essence noir, légèrement penché, avec une goutte d'or
-       brillante, sur fond rouge foncé -->
+  <!-- Logo Petrol Finder : pistolet de pompe à essence noir, penché et en gros plan (l'arrière
+       sort du cadre), avec une goutte d'or brillante, sur fond rouge foncé -->
   <rect width="64" height="64" rx="14" fill="#8e1616"/>
-  <g>
-    <g transform="translate(1.6 -4) rotate(12 32 34) translate(32 34) scale(0.95) translate(-32 -34)">
+  <g clip-path="url(#cadre)"><g>
+    <g transform="translate(-8 5) rotate(26 32 34) translate(32 34) scale(1.22) translate(-32 -34)">
       <g fill="#151515" stroke="#151515" stroke-linecap="round" stroke-linejoin="round">
         <!-- Tête et poignée d'un seul tenant -->
         <path d="M18 14 H35 Q39 14 39 18 V23.5 Q39 27 35.5 27 H24 L21.6 46 Q21 50.5 16.6 50.5 H13.4 Q9 50.5 9.6 46 L13 19 Q13.8 14 18 14 Z" stroke="none"/>
-        <!-- Bague et bec courbé -->
+        <!-- Bague et bec droit -->
         <rect x="38" y="16.8" width="3.6" height="7.4" rx="1.2" stroke="none"/>
-        <path d="M41 20.5 L52.6 22 Q56.6 22.6 56.9 26.6 L57.1 29.4" fill="none" stroke-width="4"/>
+        <path d="M41 20.5 L55.5 22.4" fill="none" stroke-width="4"/>
         <!-- Pontet et gâchette -->
         <path d="M34 27 V31.4 Q34 35.6 29.8 35.6 H22.6" fill="none" stroke-width="3"/>
         <path d="M25 30.6 H30.2" fill="none" stroke-width="2.8"/>
@@ -23,9 +24,9 @@
         <path d="M15 50.5 Q15 57 8.5 57.6" fill="none" stroke-width="4"/>
       </g>
     </g>
-    <g transform="translate(57.2 35)">
+    <g transform="translate(55.6 43)">
       <path d="M0 0 Q-3.9 5.2 -3.9 7.6 A3.9 3.9 0 0 0 3.9 7.6 Q3.9 5.2 0 0 Z" fill="url(#or)" stroke="#8a5d00" stroke-width=".6"/>
       <path d="M-2 6.6 Q-1.8 4.6 -0.4 3.2" fill="none" stroke="#fffbe6" stroke-width="1.1" stroke-linecap="round" opacity=".9"/>
     </g>
-  </g>
+  </g></g>
 </svg>
