@@ -600,7 +600,7 @@ const overseasBox = $('#overseas-links');
 const overseasToggle = document.createElement('button');
 overseasToggle.type = 'button';
 overseasToggle.className = 'overseas-toggle';
-overseasToggle.textContent = tr('🌴 Outre-mer', '🌴 Overseas');
+overseasToggle.textContent = tr('🌴 Outre-mer', '🌴 Overseas France');
 overseasToggle.setAttribute('aria-expanded', 'false');
 const setOverseasOpen = (open) => {
   overseasBox.classList.toggle('open', open);

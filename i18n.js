@@ -34,7 +34,7 @@
     'Rechercher': 'Search',
     'Utiliser ma position': 'Use my location',
     '📍 Ma position': '📍 My location',
-    'Outre-mer': 'Overseas',
+    'Outre-mer': 'Overseas France',
     'Filtres': 'Filters',
     'Carburant': 'Fuel',
     'Gazole': 'Diesel',
