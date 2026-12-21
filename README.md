@@ -20,6 +20,7 @@ Application web pour trouver la station essence **la moins chère et la plus pro
 - **Thème clair et sombre** (menu « Thème » : Automatique, Clair, Sombre), carte assombrie en mode sombre ; aussi via `?theme=dark`
 - **Outre-mer** (Guadeloupe, Martinique, Guyane, La Réunion, Mayotte, Saint-Pierre-et-Miquelon, Saint-Barthélemy, Saint-Martin) : stations classées par distance, avec un raccourci par territoire. Les prix y sont réglementés (identiques partout), donc la plus proche est la moins chère
 - **Français / anglais / espagnol** : menu 🇫🇷 FR / 🇬🇧 EN / 🇪🇸 ES en haut à droite (choix mémorisé), ou `?lang=en` / `?lang=es` dans le lien ; le site s'ouvre toujours en français par défaut
+- **Partager** : bouton 📲 Partager en haut avec un QR code du site, le lien à copier et le partage du téléphone (WhatsApp, SMS…) ; lien direct vers le QR code : `…/petrol-finder/#partager`
 - Interface adaptée au mobile, dans le style de mon site de stage (en rouge)
 
 ## Lancer en local

@@ -658,3 +658,81 @@ if (urlParams.get('q')) {
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   navigator.serviceWorker.register('sw.js').catch((err) => console.error('Service worker :', err));
 }
+
+/* ---------- Partager le site (QR code, lien, partage du téléphone) ---------- */
+
+(() => {
+  const SITE_URL = 'https://barouf-elarif.github.io/petrol-finder/';
+  const topline = document.querySelector('.topline');
+  if (!topline) return;
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'lang-btn share-btn';
+  btn.textContent = tr('📲 Partager', '📲 Share', '📲 Compartir');
+  btn.setAttribute('aria-haspopup', 'dialog');
+  topline.prepend(btn);
+
+  const panel = document.createElement('div');
+  panel.className = 'share-panel';
+  panel.hidden = true;
+  panel.innerHTML = `
+    <div class="share-card" role="dialog" aria-modal="true" aria-labelledby="share-title">
+      <button type="button" class="share-close" aria-label="${tr('Fermer', 'Close', 'Cerrar')}">✕</button>
+      <p id="share-title" class="share-title">${tr('Partager Petrol Finder', 'Share Petrol Finder', 'Compartir Petrol Finder')}</p>
+      <div class="share-qr">
+        <img src="qr-code.svg" alt="${tr('QR code du site', 'QR code of the site', 'Código QR del sitio')}" width="220" height="220">
+        <img class="share-qr-logo" src="logo.svg?v=8" alt="">
+      </div>
+      <p class="share-hint">${tr('Scannez-le avec l\'appareil photo du téléphone', 'Scan it with your phone camera', 'Escanéalo con la cámara del móvil')}</p>
+      <div class="share-link">
+        <input type="text" readonly value="${SITE_URL}" aria-label="${tr('Lien du site', 'Site link', 'Enlace del sitio')}">
+        <button type="button" class="btn share-copy">${tr('Copier', 'Copy', 'Copiar')}</button>
+      </div>
+      ${navigator.share ? `<button type="button" class="btn btn-ghost share-native">${tr('📤 Envoyer par message, WhatsApp…', '📤 Send by message, WhatsApp…', '📤 Enviar por mensaje, WhatsApp…')}</button>` : ''}
+    </div>`;
+  document.body.appendChild(panel);
+
+  const open = (yes) => {
+    panel.hidden = !yes;
+    if (yes) panel.querySelector('.share-close').focus(); else btn.focus();
+  };
+  btn.addEventListener('click', () => open(true));
+  panel.querySelector('.share-close').addEventListener('click', () => open(false));
+  panel.addEventListener('click', (e) => { if (e.target === panel) open(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) open(false); });
+  // Lien direct vers le QR code : …/petrol-finder/#partager (pratique pour l'afficher en grand)
+  if (location.hash === '#partager') panel.hidden = false;
+
+  const copyBtn = panel.querySelector('.share-copy');
+  const input = panel.querySelector('.share-link input');
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(SITE_URL);
+    } catch {
+      input.select();
+      document.execCommand('copy');
+    }
+    copyBtn.textContent = tr('Copié ✓', 'Copied ✓', 'Copiado ✓');
+    setTimeout(() => { copyBtn.textContent = tr('Copier', 'Copy', 'Copiar'); }, 2000);
+  });
+
+  panel.querySelector('.share-native')?.addEventListener('click', () => {
+    navigator.share({
+      title: 'Petrol Finder',
+      text: tr('Le carburant le moins cher près de chez vous', 'The cheapest fuel near you', 'El combustible más barato cerca de ti'),
+      url: SITE_URL,
+    }).catch(() => { /* partage annulé */ });
+  });
+
+  // Même couleur que le bouton « Thème », quel que soit le thème choisi
+  const summary = topline.querySelector('.theme-menu summary');
+  const match = () => {
+    if (!summary) return;
+    const cs = getComputedStyle(summary);
+    btn.style.color = cs.color;
+    btn.style.borderColor = cs.borderColor;
+  };
+  match();
+  document.addEventListener('themechange', match);
+})();
