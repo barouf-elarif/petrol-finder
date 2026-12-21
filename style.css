@@ -561,3 +561,13 @@ select.lang-btn { -webkit-appearance: none; appearance: none; text-align: center
 .share-link .btn { padding: 8px 14px; }
 .share-native { width: 100%; margin-top: 10px; justify-content: center; }
 .share-native.btn-ghost { color: var(--heading); border-color: var(--border); }
+
+/* QR code tout en bas de la page */
+.footer-qr {
+  display: flex; align-items: center; gap: 16px; margin-top: 18px; padding-top: 18px;
+  border-top: 1px solid var(--border); font-size: .85rem; color: var(--muted);
+}
+.footer-qr p { margin: 0 0 4px; }
+.footer-qr-title { font-weight: 700; color: var(--heading); font-size: .95rem; }
+.footer-qr-code.share-qr { width: 120px; height: 120px; margin: 0; flex: none; }
+.footer-qr-code.share-qr img:first-child { border-radius: 8px; border: 1px solid var(--border); }

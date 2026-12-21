@@ -735,4 +735,22 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   };
   match();
   document.addEventListener('themechange', match);
+
+  // Tout en bas de la page : le même QR code, pour partager le site
+  const footer = document.querySelector('footer.credits');
+  if (footer) {
+    const block = document.createElement('div');
+    block.className = 'footer-qr';
+    block.innerHTML = `
+      <div class="share-qr footer-qr-code">
+        <img src="qr-code.svg" alt="${tr('QR code du site', 'QR code of the site', 'Código QR del sitio')}" width="120" height="120">
+        <img class="share-qr-logo" src="logo.svg?v=8" alt="">
+      </div>
+      <div>
+        <p class="footer-qr-title">${tr('Partagez Petrol Finder', 'Share Petrol Finder', 'Comparte Petrol Finder')}</p>
+        <p>${tr('Scannez ce QR code avec l\'appareil photo d\'un téléphone pour ouvrir le site.', 'Scan this QR code with a phone camera to open the site.', 'Escanea este código QR con la cámara de un móvil para abrir el sitio.')}</p>
+        <a href="${SITE_URL}">${SITE_URL.replace('https://', '')}</a>
+      </div>`;
+    footer.appendChild(block);
+  }
 })();
