@@ -518,3 +518,7 @@ body.overseas .metro-only { display: none !important; }
 .don-bloc p { margin: 0 0 8px; font-size: .95rem; opacity: .9; }
 .don-btn { display: inline-block; text-decoration: none; padding: 8px 16px; font-size: .95rem; }
 @media print { .don-bloc { display: none; } }
+
+/* Menu des langues (FR / EN / ES) : même allure que le bouton « Thème », liste lisible une fois ouverte */
+select.lang-btn { -webkit-appearance: none; appearance: none; text-align: center; }
+.lang-btn option { color: #222; background: #fff; }
