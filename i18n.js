@@ -53,6 +53,8 @@
     'Prix :': 'Prices:',
     '· Adresses et carte :': '· Addresses and map:',
     '· Distances à vol d\'oiseau.': '· Straight-line distances.',
+    "Petrol Finder est gratuit et sans pub, fait par un lycéen. S'il vous a fait économiser à la pompe, un don m'aide à le garder à jour et à l'améliorer.": "Petrol Finder is free and ad-free, made by a high school student. If it saved you money at the pump, a donation helps me keep it up to date and improve it.",
+    '💙 Faire un don (PayPal)': '💙 Donate (PayPal)',
   };
 
   function translatePage() {
