@@ -13,10 +13,11 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <!-- Applique le thème avant l'affichage pour éviter un flash clair en mode sombre -->
-  <script>try { var m = location.search.match(/[?&]theme=(light|dark|aurore|aube|auto)/); if (m) localStorage.setItem('petrol-finder:theme', m[1]); var t = localStorage.getItem('petrol-finder:theme'); if (['light', 'dark', 'aurore', 'aube'].indexOf(t) > -1) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <script>try { var m = location.search.match(/[?&]theme=(light|dark|aurore|aube|jaune|bleu|printemps|abysses|craie|futuriste|auto)/); if (m) localStorage.setItem('petrol-finder:theme', m[1]); var t = localStorage.getItem('petrol-finder:theme'); if (['light', 'dark', 'aurore', 'aube', 'jaune', 'bleu', 'printemps', 'abysses', 'craie', 'futuriste'].indexOf(t) > -1) document.documentElement.dataset.theme = t; } catch (e) {}</script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="themes-miroir.css">
 </head>
 <body>
 
@@ -30,6 +31,9 @@
           <button type="button" data-theme-choice="dark">🌙 Sombre</button>
           <button type="button" data-theme-choice="aurore">🌌 Aurore boréale</button>
           <button type="button" data-theme-choice="aube">🌄 Aube éternelle</button>
+          <button type="button" data-theme-choice="jaune" title="L'opposé du Violet">🟡 Jaune</button>
+          <button type="button" data-theme-choice="bleu" title="L'opposé de l'Orange">🔵 Bleu</button>
+          <button type="button" data-theme-choice="printemps" title="L'opposé d'Halloween">🌸 Printemps</button>
         </div>
       </details>
     </div>
@@ -39,7 +43,7 @@
       <p class="subtitle">Le carburant le moins cher près de chez vous</p>
       <!-- Dons : lien PayPal.me de l'auteur ; rien n'est envoyé à PayPal tant qu'on ne clique pas -->
       <div class="don-bloc">
-        <p>Petrol Finder est gratuit et sans pub, fait par un lycéen. S'il vous a fait économiser à la pompe, un don m'aide à le garder à jour et à l'améliorer.</p>
+        <p>Petrol Finder est gratuit et sans pub, fait par un lycéen. Il vous a fait économiser à la pompe ? Un petit don, même de quelques euros, m'aide à le garder à jour. Merci !</p>
         <a class="btn btn-ghost don-btn" href="https://paypal.me/ElarifBarouf" target="_blank" rel="noopener noreferrer">💙 Faire un don (PayPal)</a>
       </div>
       <form id="search-form" class="search-row" autocomplete="off">
@@ -108,6 +112,21 @@
     · Adresses et carte : <a href="https://geoservices.ign.fr/" target="_blank" rel="noopener">IGN Géoplateforme</a>
     · Distances à vol d'oiseau.
   </footer>
+
+  <!-- Laboratoire : en bas à droite, le reflet du flacon du site de stage (en bas à gauche) -->
+  <button type="button" class="labo-btn" aria-expanded="false" aria-controls="labo-panel" title="Laboratoire">🧪</button>
+  <div id="labo-panel" class="labo-panel" role="dialog" aria-label="Laboratoire" hidden>
+    <div class="labo-head">
+      <p class="labo-title">🧪 Laboratoire</p>
+      <button type="button" class="labo-close" aria-label="Fermer">✕</button>
+    </div>
+    <p class="labo-sub">Les reflets de mes thèmes du site de stage.</p>
+    <div class="labo-grid">
+      <button type="button" class="labo-theme" data-theme-choice="abysses" title="L'opposé de l'Espace">🐙 Abysses</button>
+      <button type="button" class="labo-theme" data-theme-choice="craie" title="L'opposé du Néon">🖍️ Craie</button>
+      <button type="button" class="labo-theme" data-theme-choice="futuriste" title="L'opposé du Rétro">🤖 Futuriste</button>
+    </div>
+  </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
