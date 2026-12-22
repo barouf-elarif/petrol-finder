@@ -13,11 +13,12 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <!-- Applique le thème avant l'affichage pour éviter un flash clair en mode sombre -->
-  <script>try { var m = location.search.match(/[?&]theme=(light|dark|aurore|aube|jaune|bleu|printemps|abysses|craie|futuriste|auto)/); if (m) localStorage.setItem('petrol-finder:theme', m[1]); var t = localStorage.getItem('petrol-finder:theme'); if (['light', 'dark', 'aurore', 'aube', 'jaune', 'bleu', 'printemps', 'abysses', 'craie', 'futuriste'].indexOf(t) > -1) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <script>try { var m = location.search.match(/[?&]theme=(light|dark|aurore|aube|jaune|bleu|printemps|abysses|craie|futuriste|noel|couchant|plage|yinyang|auto)/); if (m) localStorage.setItem('petrol-finder:theme', m[1]); var t = localStorage.getItem('petrol-finder:theme'); if (['light', 'dark', 'aurore', 'aube', 'jaune', 'bleu', 'printemps', 'abysses', 'craie', 'futuriste', 'noel', 'couchant', 'plage', 'yinyang'].indexOf(t) > -1) document.documentElement.dataset.theme = t; } catch (e) {}</script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="style.css?v=11">
   <link rel="stylesheet" href="themes-miroir.css">
+  <link rel="stylesheet" href="themes-labo.css">
 </head>
 <body>
 
@@ -126,13 +127,20 @@
       <button type="button" class="labo-theme" data-theme-choice="craie" title="L'opposé du Néon">🖍️ Craie</button>
       <button type="button" class="labo-theme" data-theme-choice="futuriste" title="L'opposé du Rétro">🤖 Futuriste</button>
     </div>
+    <p class="labo-sub labo-sub-new">Et quelques nouveautés.</p>
+    <div class="labo-grid">
+      <button type="button" class="labo-theme" data-theme-choice="noel">🎄 Noël</button>
+      <button type="button" class="labo-theme" data-theme-choice="couchant">🌅 Coucher de soleil</button>
+      <button type="button" class="labo-theme" data-theme-choice="plage">🏖️ Plage</button>
+      <button type="button" class="labo-theme" data-theme-choice="yinyang">☯️ Yin et yang</button>
+    </div>
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="data/stations-outre-mer.js"></script>
   <script src="i18n.js?v=7"></script>
-  <script src="theme.js?v=3"></script>
+  <script src="theme.js?v=4"></script>
   <script src="app.js?v=10"></script>
 </body>
 </html>
