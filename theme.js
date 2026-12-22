@@ -8,10 +8,10 @@
   const menu = document.querySelector('.theme-menu');
   const buttons = document.querySelectorAll('[data-theme-choice]');
 
-  const THEMES = ['light', 'dark', 'aurore', 'aube', 'jaune', 'bleu', 'printemps', 'abysses', 'craie', 'futuriste', 'noel', 'couchant', 'plage', 'yinyang'];
+  const THEMES = ['light', 'dark', 'aurore', 'aube', 'jaune', 'bleu', 'printemps', 'abysses', 'craie', 'futuriste'];
   // Thèmes à fond sombre (prix éclaircis pour rester lisibles)
   const SOMBRES = ['dark', 'aurore', 'abysses', 'futuriste'];
-  const COULEUR_BARRE = { aurore: '#040a18', aube: '#f3bd62', jaune: '#5c4100', bleu: '#12263f', printemps: '#ffe3ef', abysses: '#0a3a52', craie: '#efe9fb', futuriste: '#070b18', noel: '#7a0f17', couchant: '#3d1a5b', plage: '#0b6e8a', yinyang: '#0d0d0d' };
+  const COULEUR_BARRE = { aurore: '#040a18', aube: '#f3bd62', jaune: '#5c4100', bleu: '#12263f', printemps: '#ffe3ef', abysses: '#0a3a52', craie: '#efe9fb', futuriste: '#070b18' };
 
   const stored = () => { try { return localStorage.getItem(KEY) || 'auto'; } catch { return 'auto'; } };
 
