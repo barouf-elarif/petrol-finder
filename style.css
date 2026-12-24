@@ -517,6 +517,7 @@ body.overseas .metro-only { display: none !important; }
 .don-bloc { margin: 14px 0 18px; max-width: 62ch; }
 .don-bloc p { margin: 0 0 8px; font-size: .95rem; opacity: .9; }
 .don-btn { display: inline-block; text-decoration: none; padding: 8px 16px; font-size: .95rem; }
+.don-bloc .don-id { margin: 8px 0 0; font-size: .85rem; opacity: .75; }
 @media print { .don-bloc { display: none; } }
 
 /* Menu des langues (FR / EN / ES) : même allure que le bouton « Thème », liste lisible une fois ouverte */
